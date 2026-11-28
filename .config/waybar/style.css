@@ -1,0 +1,7 @@
+/* Keep the stock Waybar theme, only highlight the active Hyprland workspace */
+@import url("/etc/xdg/waybar/style.css");
+
+#workspaces button.active {
+    background-color: #64727D;
+    box-shadow: inset 0 -3px #ffffff;
+}

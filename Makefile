@@ -7,10 +7,10 @@ SHELL := /bin/bash
 minimal: init shell end
 
 .PHONY: dotfiles
-dotfiles: init shell fonts git tmux xorg end
+dotfiles: init shell fonts git tmux end
 
 .PHONY: all
-all: dotfiles vim vscode
+all: dotfiles hyprland vim vscode
 
 .PHONY: init
 init:
@@ -53,15 +53,21 @@ tmux:
 	@rm ~/.tmux.conf &> /dev/null | true
 	ln -s ${PWD}/.tmux.conf ~/.tmux.conf
 
-.PHONY: xorg
-xorg:
-	@cp ~/.Xdefaults ~/.bak/ &> /dev/null | true
-	@rm ~/.Xdefaults &> /dev/null | true
-	ln -s ${PWD}/.Xdefaults ~/.Xdefaults
+.PHONY: hyprland
+hyprland:
+	@mkdir -p ~/.config/autostart
 
-	@cp ~/.Xressources ~/.bak/ &> /dev/null | true
-	@rm ~/.Xressources &> /dev/null | true
-	ln -s ${PWD}/.Xressources ~/.Xressources
+	@cp -r ~/.config/hypr ~/.bak/ &> /dev/null | true
+	@rm -r ~/.config/hypr &> /dev/null | true
+	ln -s ${PWD}/.config/hypr ~/.config/hypr
+
+	@cp -r ~/.config/waybar ~/.bak/ &> /dev/null | true
+	@rm -r ~/.config/waybar &> /dev/null | true
+	ln -s ${PWD}/.config/waybar ~/.config/waybar
+
+	@cp ~/.config/autostart/nm-applet.desktop ~/.bak/ &> /dev/null | true
+	@rm ~/.config/autostart/nm-applet.desktop &> /dev/null | true
+	ln -s ${PWD}/.config/autostart/nm-applet.desktop ~/.config/autostart/nm-applet.desktop
 
 .PHONY: vim
 vim:

@@ -19,11 +19,37 @@ Install the required packages, for Arch Linux:
 
 ```console
 pacman -Sy git \
+           ghostty \
            make \
-           rxvt-unicode \
            tmux \
            vim
 ```
+
+For the Hyprland desktop (`make hyprland`):
+
+```console
+pacman -Sy hyprland \
+           uwsm \
+           hypridle \
+           hyprlock \
+           hyprlauncher \
+           hyprpolkitagent \
+           xdg-desktop-portal-hyprland \
+           xdg-desktop-portal-gtk \
+           waybar \
+           mako \
+           nautilus \
+           grim \
+           slurp \
+           wl-clipboard \
+           brightnessctl \
+           playerctl \
+           pavucontrol \
+           network-manager-applet \
+           blueman
+```
+
+Then pick the **Hyprland (uwsm-managed)** session from your display manager.
 
 ## Installation
 
@@ -32,6 +58,7 @@ Several installation options:
 | Command         | Description                                           |
 |-----------------|-------------------------------------------------------|
 | `make dotfiles` | Backup current dotfiles in `~/.bak` & install theses  |
+| `make hyprland` | Backup & install Hyprland, Waybar & autostart configs |
 | `make vim`      | Configure Vim and install Vundle & Vim plugins        |
 | `make vscode`   | Configure VScode & install extensions                 |
 | `make all`      | Make all the above                                    |

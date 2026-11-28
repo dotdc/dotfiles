@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=NetworkManager Applet
+# Overrides /etc/xdg/autostart/nm-applet.desktop: without --indicator the icon
+# does not show up in a Wayland tray
+Exec=nm-applet --indicator

@@ -22,8 +22,9 @@ jobs:
 
       - name: Install deps, make & lint
         run: |
-          apt update && apt install -y bash git make shellcheck vim
-          make dotfiles vim
+          apt update && apt install -y bash git lua5.4 make shellcheck vim
+          make dotfiles hyprland vim
+          luac5.4 -p ~/.config/hypr/hyprland.lua
           shellcheck \
             ~/.bashrc \
             ~/.bash_profile \
